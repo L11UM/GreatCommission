@@ -48,7 +48,7 @@ export default async function Resources({ searchParams }: Props) {
             {q || category ? (
               <EmptyState title="No resources found."><p>Try fewer words or another subject, or <Link className="link" href="/resources">see everything</Link>.</p></EmptyState>
             ) : (
-              <EmptyState title="The library is being put together.">
+              <EmptyState title="No resources have been listed yet.">
                 <p>Each resource is checked before it is listed. Until then, the <Link className="link" href="/explore">Explore</Link> and <Link className="link" href="/become-a-missionary">Become a Missionary</Link> pages link to organizations we have already checked.</p>
                 <p>Know something that belongs here? <Link className="link" href="/contact">Suggest a resource</Link>.</p>
               </EmptyState>

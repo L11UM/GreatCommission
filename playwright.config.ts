@@ -1,13 +1,20 @@
+import { createHmac } from "node:crypto";
 import { defineConfig } from "@playwright/test";
 
 const port = 3100;
 export const baseURL = `http://localhost:${port}`;
 
-// Public keys that every local Supabase uses. They open nothing but a database on this machine.
+/** Signs a key with the published secret that every local Supabase uses. It opens nothing but the test database. */
+function localKey(role: "anon" | "service_role") {
+  const encode = (value: object) => Buffer.from(JSON.stringify(value)).toString("base64url");
+  const body = `${encode({ alg: "HS256", typ: "JWT" })}.${encode({ iss: "supabase-demo", role, exp: 1983812996 })}`;
+  return `${body}.${createHmac("sha256", "super-secret-jwt-token-with-at-least-32-characters-long").update(body).digest("base64url")}`;
+}
+
 export const local = {
   url: "http://127.0.0.1:54329",
-  publishable: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZS1kZW1vIiwicm9sZSI6ImFub24iLCJleHAiOjE5ODM4MTI5OTZ9.CRXP1A7WOeoJeXxjNni43kdQwgnWNReilDMblYTn_I0",
-  secret: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZS1kZW1vIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImV4cCI6MTk4MzgxMjk5Nn0.EGIM96RAZx35lJzdJsyH-qQwv8Hdp7fsn3W0YpN81IU",
+  publishable: localKey("anon"),
+  secret: localKey("service_role"),
   mailbox: "http://127.0.0.1:54330",
 };
 

@@ -40,7 +40,7 @@ export default async function News() {
         )}
         <div className="mt-12">
           {articles.length === 0 ? (
-            <EmptyState title="The first stories are being reported and checked.">
+            <EmptyState title="No stories have been published yet.">
               <p>Nothing appears here until an editor has reviewed it and its source is linked. Our <Link className="link" href="/editorial-standards">Editorial Standards</Link> explain how that works.</p>
               <p>Have a story we should look at? <Link className="link" href="/contact">Send a news tip</Link>.</p>
             </EmptyState>

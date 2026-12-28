@@ -18,7 +18,7 @@ export function Masthead() {
         <Link href="/" className="font-serif text-[clamp(1.85rem,4.1vw,3.4rem)] font-medium leading-[0.92] tracking-[-0.015em] text-forest no-underline">
           Great Commission <span className="inline-block">Network</span>
         </Link>
-        <p className="hidden pb-1 text-right text-[0.95rem] leading-snug text-soft md:block">
+        <p className="hidden pb-1 text-right text-[0.95rem] leading-snug text-soft lg:block">
           The World of Missions. One Place.
           <br />
           <Link href="/newsletter" className="link">Get The Mission Dispatch by email</Link>
@@ -46,7 +46,7 @@ export function Masthead() {
               </Link>
             </li>
           ))}
-          <li className="border-t border-rule md:hidden">
+          <li className="border-t border-rule lg:hidden">
             <Link href="/newsletter" className="block py-3 font-medium text-forest no-underline hover:underline">Get The Mission Dispatch by email</Link>
           </li>
         </ul>

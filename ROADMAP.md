@@ -1,0 +1,36 @@
+# Roadmap
+
+## Phase 1: The Publication (built)
+
+Homepage, News, Field Reports, Resources, newsletter signup, About, Contact, Editorial Standards, Privacy, and the admin. Explore, Become a Missionary, Give and Store have starter pages.
+
+Remaining before launch: connect the real services, review the launch drafts, add first articles and licensed photos, and write the statement of faith.
+
+## Phase 2: Missions Discovery
+
+- Country and region directory, people groups, Bible translation and prayer. An interactive map may follow.
+- Organization directory and full missionary profiles
+- Opportunity directory with filters
+- Become a Missionary guides
+- Site-wide search
+
+**Resolve first: data rights.** Joshua Project's [terms](https://joshuaproject.net/help/terms), checked December 28, 2026, allow free non-commercial use with a visible, linked credit. They bar reproducing substantial amounts of data without permission and services that largely overlap with theirs. A people-group directory probably needs written permission. The store and any paid listings may also affect the "non-commercial" condition. Check SIL's terms as well.
+
+## Phase 3: Community and Giving
+
+- Verified organizations and projects, linked to their own giving pages. GCN does not process donations.
+- Submissions from approved missionaries and organizations, through editorial review
+- Prayer resources
+- Store, starting as a catalog with no cart
+
+**Resolve first:** what counts as "verified" for an organization, any payment GCN receives, and where store profits go.
+
+## Phase 4: Automation
+
+- AI-assisted newsroom that feeds the existing Pending Review queue
+- Newsletter sending and issue archive
+- X publishing after human approval
+
+## How the database is ready for this
+
+New tables can reuse the shared workflow trigger, status history and access helpers in `supabase/migrations/20261228000002_access.sql`. Organizations and countries can be linked to articles, field reports and resources with new join tables, without changing existing ones.

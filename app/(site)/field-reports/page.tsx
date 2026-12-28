@@ -25,7 +25,7 @@ export default async function FieldReports({ searchParams }: Props) {
       </PageTitle>
       <div className="page">
         {items.length === 0 ? (
-          <EmptyState title="We’re gathering the first reports.">
+          <EmptyState title="No field reports have been published yet.">
             <p>Testimonies, ministry updates, interviews, prayer requests and photo essays will appear here once their authors have agreed to what is shared.</p>
             <p>Serving somewhere and want to tell us about it? <Link className="link" href="/contact">Get in touch</Link>, but leave out names and places that need protecting. We’ll arrange a safe way to talk.</p>
           </EmptyState>
