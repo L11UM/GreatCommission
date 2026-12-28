@@ -43,7 +43,8 @@ export default function Pray() {
 
       <section aria-labelledby="all" className="mt-20 bg-forest py-14 text-paper md:py-20">
         <div className="page">
-          <h2 id="all" className="mb-8 text-[length:var(--text-title)]">Choose a nation</h2>
+          <h2 id="all" className="text-[length:var(--text-title)]">Choose a nation</h2>
+          <p className="mt-4 mb-9 max-w-[42rem] text-[1.15rem] leading-relaxed">Each page tells you what’s going on there, what to pray for, and how to become a missionary there.</p>
           <NationsWall />
           <p className="mt-8 max-w-[44rem]">
             This list follows United Nations membership, so some places are missing.{" "}

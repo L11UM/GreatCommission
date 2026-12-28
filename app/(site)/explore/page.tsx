@@ -15,7 +15,7 @@ export default function Explore() {
     <>
       <PageTitle title="Explore the nations">
         <p>
-          Choose a nation to pray for it and find out more. A fuller directory, with people groups and Bible translation
+          Choose a nation to see what’s going on there, what to pray for, and how to become a missionary there. A fuller directory, with people groups and Bible translation
           progress, is still to come. Until then, the organizations below already do that work well.
         </p>
       </PageTitle>

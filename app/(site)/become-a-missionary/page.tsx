@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { PrintButton } from "@/components/print-button";
 import { DispatchBand } from "@/components/signup";
 import { OutsideLinks, PageTitle } from "@/components/story";
@@ -33,6 +34,9 @@ export default function BecomeAMissionary() {
         <p>
           Thinking about missionary service? Start with the questions below. Full guides to calling, training, funding and
           life on the field are on the way, along with a directory of opportunities.
+        </p>
+        <p className="mt-4">
+          Have a country in mind? <Link className="link" href="/pray#all">Choose it from the list</Link> for steps and organizations that fit.
         </p>
       </PageTitle>
       <section className="page">

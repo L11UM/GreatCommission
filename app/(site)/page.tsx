@@ -185,8 +185,8 @@ function Nations() {
       <div className="page">
         <TodayHeading serverDay={utcToday()} />
         <p className="mt-4 mb-9 max-w-[42rem] text-[1.15rem] leading-relaxed">
-          One nation a day, with a verse and a short prayer. Choose any name to pray for it now, or{" "}
-          <Link href="/pray" className="underline">add the calendar to your phone</Link>.
+          Choose any name to see what’s going on there, what to pray for, and how to become a missionary there. Or{" "}
+          <Link href="/pray" className="underline">add the prayer calendar to your phone</Link>.
         </p>
         <NationsWall />
       </div>

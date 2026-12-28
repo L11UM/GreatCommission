@@ -8,7 +8,12 @@ Remaining before launch: connect the real services, review the launch drafts, ad
 
 ## Things people can use (built)
 
-- **Pray for the nations:** one nation a day, a page for each of the 193 UN member states, and a calendar to subscribe to. The rotation starts again with Afghanistan on January 1, 2027. The prayers make no claims about conditions in a country, because those would need a source.
+- **Pray for the nations:** one nation a day, a page for each of the 193 UN member states, and a calendar to subscribe to. The rotation starts again with Afghanistan on January 1, 2027. Each country page also shows:
+  - what's going on there, read every hour from the UK government's travel advice
+  - specific things to pray for, each with its source and year
+  - how to become a missionary there
+
+  The figures come from the final edition of the World Factbook, which closed in February 2026, so they will age. Religious freedom status comes from the US Commission on International Religious Freedom's 2026 report. Update that list in `lib/countries.ts` when the 2027 report comes out.
 - **The Bible in any language**, **For churches** and **The good news**
 - **Questions to ask a sending organization**, on Become a Missionary
 

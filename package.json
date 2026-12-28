@@ -39,7 +39,8 @@
     "tinbase": "^0.25.1",
     "tsx": "^4.23.16",
     "typescript": "^5",
-    "vitest": "^5.1.2"
+    "vitest": "^5.1.2",
+    "world-countries": "^5.1.0"
   },
   "overrides": {
     "nodemailer": "11.4.1"

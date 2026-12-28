@@ -2,7 +2,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 import { baseURL } from "../../playwright.config";
 
-const pages = ["/", "/news", "/news/search", "/news/category/bible-translation", "/field-reports", "/pray", "/pray/vietnam", "/pray/cote-d-ivoire", "/explore", "/become-a-missionary", "/resources", "/give", "/store", "/newsletter", "/bible-in-any-language", "/for-churches", "/good-news", "/about", "/contact", "/editorial-standards", "/privacy"];
+const pages = ["/", "/news", "/news/search", "/news/category/bible-translation", "/field-reports", "/pray", "/pray/vietnam", "/pray/cote-d-ivoire", "/pray/north-korea", "/pray/united-kingdom", "/explore", "/become-a-missionary", "/resources", "/give", "/store", "/newsletter", "/bible-in-any-language", "/for-churches", "/good-news", "/about", "/contact", "/editorial-standards", "/privacy"];
 
 for (const path of pages) {
   test(`${path} is complete, accessible and fits every screen`, async ({ page }) => {
@@ -41,6 +41,14 @@ test("today's nation follows the visitor's own date", async ({ browser }) => {
     await expect(page.locator("#nations")).toHaveText(`Today we pray for ${nation}`);
     await context.close();
   }
+});
+
+test("a country page says what is going on, what to pray for and how to go", async ({ page }) => {
+  await page.goto("/pray");
+  await page.locator(".nations").getByRole("link", { name: "Vietnam", exact: true }).click();
+  await expect(page.getByRole("heading", { level: 2 })).toHaveText([/What’s going on in Vietnam/, /What to pray for in Vietnam/, /How to become a missionary in Vietnam/, /Share/]);
+  await expect(page.getByRole("heading", { name: "Freedom to follow Jesus" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "OMF" })).toHaveAttribute("href", /omf\.org/);
 });
 
 test("the prayer calendar is served as a calendar", async ({ request }) => {

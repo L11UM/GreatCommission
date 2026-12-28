@@ -60,3 +60,13 @@ npm run test:e2e                  # full journeys against a production build
 - **Uploads are limited to 4 MB,** which keeps them within Vercel's request limit.
 - **The list of nations** follows United Nations membership and says so.
 - **Password resets** are done from the Supabase dashboard for now. Staff can change their own password in the admin.
+
+## Country pages
+
+Each page at `/pray/[slug]` draws on three sources:
+
+- **Live updates:** `lib/travel-advice.ts` reads GOV.UK's content API and keeps the sentences that describe the country. It caches each country for an hour. If GOV.UK can't be reached, the page says so and links to it.
+- **Figures:** `lib/data/countries.json` is built from the World Factbook by `scripts/build-country-data.mts`. Change the script and run it again instead of editing the file.
+- **Religious freedom:** the two lists in `lib/countries.ts` come from USCIRF's annual report.
+
+`lib/prayer-points.ts` turns these into prayer points. Every point has to name its source.
