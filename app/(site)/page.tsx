@@ -1,10 +1,13 @@
 import Link from "next/link";
+import { NationsWall } from "@/components/nations-wall";
 import { DispatchBand, Signup } from "@/components/signup";
 import { ArticleMeta, DemoLabel, DispatchRow, Labels, Photograph, placeOf } from "@/components/story";
+import { TodayHeading } from "@/components/today";
 import { type ArticleCard, currentPrayerFocus, latestArticles, listReports, type PrayerFocus, type ReportCard } from "@/lib/content";
 import { formatDate, reportFormats } from "@/lib/labels";
 import { renderMarkdown } from "@/lib/markdown";
-import { unMemberStates } from "@/lib/nations";
+import { signupOpen } from "@/lib/newsletter";
+import { utcToday } from "@/lib/prayer";
 
 export const revalidate = 60;
 export const metadata = { alternates: { canonical: "/" } };
@@ -41,8 +44,18 @@ function Opening() {
           <p className="mt-5"><Link href="/about" className="link">Read about who we are</Link></p>
         </div>
         <div className="md:col-span-6">
-          <h2 className="mb-4 text-[length:var(--text-section)] text-forest">The Mission Dispatch</h2>
-          <Signup source="home" id="email-home" />
+          {signupOpen() ? (
+            <>
+              <h2 className="mb-4 text-[length:var(--text-section)] text-forest">The Mission Dispatch</h2>
+              <Signup source="home" id="email-home" />
+            </>
+          ) : (
+            <ul className="space-y-2 font-serif text-[clamp(1.6rem,2.4vw,2.1rem)] leading-tight">
+              <li><Link href="/pray" className="link">Pray for a nation today</Link></li>
+              <li><Link href="/bible-in-any-language" className="link">Find the Bible in someone’s language</Link></li>
+              <li><Link href="/become-a-missionary" className="link">Think about going</Link></li>
+            </ul>
+          )}
         </div>
       </div>
     </section>
@@ -170,23 +183,24 @@ function Nations() {
   return (
     <section aria-labelledby="nations" className="mt-20 bg-forest py-14 text-paper md:py-20">
       <div className="page">
-        <div className="mb-8 flex flex-wrap items-baseline justify-between gap-x-10 gap-y-3">
-          <h2 id="nations" className="text-[length:var(--text-title)]">Make disciples of all nations</h2>
-          <Link href="/explore" className="underline hover:decoration-2">Explore the nations</Link>
-        </div>
-        <ul className="nations" aria-label="Member states of the United Nations">
-          {unMemberStates.map((name) => <li key={name}>{name} </li>)}
-        </ul>
+        <TodayHeading serverDay={utcToday()} />
+        <p className="mt-4 mb-9 max-w-[42rem] text-[1.15rem] leading-relaxed">
+          One nation a day, with a verse and a short prayer. Choose any name to pray for it now, or{" "}
+          <Link href="/pray" className="underline">add the calendar to your phone</Link>.
+        </p>
+        <NationsWall />
       </div>
     </section>
   );
 }
 
 const ways = [
-  { href: "/become-a-missionary", title: "Opportunities to serve", text: "Where to start if you are thinking about missionary service, and who can help you test the idea." },
+  { href: "/bible-in-any-language", title: "The Bible in any language", text: "Find Scripture to read, hear or watch in a neighbor’s own language, and share it well." },
+  { href: "/become-a-missionary", title: "Opportunities to serve", text: "What to talk over first, who can help, and what to ask an organization before you join it." },
+  { href: "/for-churches", title: "For churches", text: "Pray together, care for the missionaries you support, and keep them safe online." },
   { href: "/explore", title: "Mission organizations", text: "Established research, prayer and Bible translation organizations to learn from." },
   { href: "/give", title: "Supporting missions", text: "How to check an organization before you give, and where your gift should go." },
-  { href: "/resources", title: "Learning about missions", text: "Books, courses and tools, each with its author and a link to the original." },
+  { href: "/good-news", title: "The good news", text: "The message behind all of it, in the words of the Bible." },
 ];
 
 function TakePart() {

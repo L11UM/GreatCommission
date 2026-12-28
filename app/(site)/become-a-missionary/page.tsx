@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PrintButton } from "@/components/print-button";
 import { DispatchBand } from "@/components/signup";
 import { OutsideLinks, PageTitle } from "@/components/story";
 
@@ -15,6 +16,14 @@ const questions = [
   { ask: "What does your church think?", why: "Churches send and support missionaries. Bring your leaders in early, before you’ve chosen a place or an organization." },
   { ask: "Are you thinking of weeks, months or years?", why: "Short trips and long-term service call for different preparation, funding and commitments." },
   { ask: "Who would go with you, and who would stay?", why: "Speak openly with your spouse, children, parents and anyone who depends on you." },
+];
+
+const askThem = [
+  { about: "Beliefs and purpose", ask: ["What do you believe, and what must I agree to in writing?", "What are you trying to see happen, and how do you know if it is?"] },
+  { about: "My church", ask: ["What part does my church have in sending me, and who decides where I go?", "How do you work with churches that are already there?"] },
+  { about: "Daily life on the field", ask: ["Who would lead me, and how often would we talk?", "How do you help people learn the language and culture?", "May I speak with someone who left, as well as someone who stayed?"] },
+  { about: "Money", ask: ["How much would I need to raise, and what does it cover?", "What share goes to administration, and may I see your latest financial statements?"] },
+  { about: "Care and safety", ask: ["What happens if I or my children are ill, or there is a crisis?", "How do you protect children, and how do you handle reports of abuse?", "What help do you give people when they come home?"] },
 ];
 
 export default function BecomeAMissionary() {
@@ -55,6 +64,25 @@ export default function BecomeAMissionary() {
             { name: "Missio Nexus", url: "https://missionexus.org/", note: "A network of mission agencies and churches in North America. A good place to find out who sends missionaries." },
           ]}
         />
+      </section>
+      <section aria-labelledby="ask" className="page mt-16">
+        <div className="front flex flex-wrap items-baseline justify-between gap-4">
+          <h2 id="ask" className="text-[length:var(--text-section)]">Twelve questions to ask before you join</h2>
+          <PrintButton />
+        </div>
+        <p className="mt-3 max-w-[42rem]">Ask every organization you talk to, and compare the answers. A good one will welcome the questions.</p>
+        <dl className="mt-5 border-b border-rule">
+          {askThem.map((group) => (
+            <div key={group.about} className="grid break-inside-avoid gap-x-12 gap-y-2 border-t border-rule py-5 md:grid-cols-12">
+              <dt className="font-serif text-[1.65rem] font-medium leading-tight md:col-span-4">{group.about}</dt>
+              <dd className="md:col-span-8"><ul className="space-y-2">{group.ask.map((question) => <li key={question}>{question}</li>)}</ul></dd>
+            </div>
+          ))}
+        </dl>
+        <p className="mt-5 max-w-[42rem]">
+          For longer lists, see <a className="link" rel="noopener" href="https://pioneers.org/article/21-questions-to-ask-a-mission-agency">Pioneers</a> and{" "}
+          <a className="link" rel="noopener" href="https://crossworld.org/blog/details/23-questions-to-ask-before-joining-a-mission-agency">Crossworld</a>.
+        </p>
       </section>
       <DispatchBand source="become-a-missionary" />
     </>

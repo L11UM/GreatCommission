@@ -1,10 +1,11 @@
 import type { MetadataRoute } from "next";
 import { listCategories, sitemapEntries } from "@/lib/content";
 import { siteUrl } from "@/lib/env";
+import { nations } from "@/lib/nations";
 
 export const revalidate = 300;
 
-const pages = ["", "/news", "/field-reports", "/explore", "/become-a-missionary", "/resources", "/give", "/store", "/newsletter", "/about", "/contact", "/editorial-standards", "/privacy"];
+const pages = ["", "/news", "/field-reports", "/pray", "/explore", "/become-a-missionary", "/resources", "/give", "/store", "/newsletter", "/bible-in-any-language", "/for-churches", "/good-news", "/about", "/contact", "/editorial-standards", "/privacy"];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [{ articles, reports, missionaries }, categories] = await Promise.all([sitemapEntries(), listCategories("news")]);
@@ -13,6 +14,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     ...pages.map((path) => ({ url: `${siteUrl}${path}` })),
     ...categories.map((item) => ({ url: `${siteUrl}/news/category/${item.slug}` })),
+    ...nations.map((nation) => ({ url: `${siteUrl}/pray/${nation.slug}` })),
     ...dated("/news", articles),
     ...dated("/field-reports", reports),
     ...dated("/missionaries", missionaries),

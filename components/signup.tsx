@@ -22,8 +22,9 @@ export function Signup({ source, id }: { source: string; id: string }) {
   );
 }
 
-/** The newsletter's own section, used on pages below the main content. */
+/** The newsletter's own section, used on pages below the main content. Left out until signup is open. */
 export function DispatchBand({ source }: { source: string }) {
+  if (!signupOpen()) return null;
   return (
     <section aria-labelledby={`dispatch-${source}`} className="page mt-20">
       <div className="front grid gap-x-12 gap-y-6 md:grid-cols-12">

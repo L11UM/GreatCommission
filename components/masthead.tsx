@@ -5,7 +5,11 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { primaryNav } from "@/lib/labels";
 
-export function Masthead() {
+/** The link beside the name leads somewhere useful even before the newsletter opens. */
+export function Masthead({ newsletterOpen }: { newsletterOpen: boolean }) {
+  const extra = newsletterOpen
+    ? { href: "/newsletter", label: "Get The Mission Dispatch by email" }
+    : { href: "/pray", label: "Pray for a nation today" };
   const path = usePathname();
   // The menu belongs to the page it was opened on, so following a link closes it.
   const [openOn, setOpenOn] = useState<string | null>(null);
@@ -13,7 +17,7 @@ export function Masthead() {
   const isCurrent = (href: string) => (href === "/" ? path === "/" : path.startsWith(href));
 
   return (
-    <header className="page pt-5">
+    <header className="page pt-5 print:hidden">
       <div className="flex items-end justify-between gap-6 pb-4">
         <Link href="/" className="font-serif text-[clamp(1.85rem,4.1vw,3.4rem)] font-medium leading-[0.92] tracking-[-0.015em] text-forest no-underline">
           Great Commission <span className="inline-block">Network</span>
@@ -21,7 +25,7 @@ export function Masthead() {
         <p className="hidden pb-1 text-right text-[0.95rem] leading-snug text-soft lg:block">
           The World of Missions. One Place.
           <br />
-          <Link href="/newsletter" className="link">Get The Mission Dispatch by email</Link>
+          <Link href={extra.href} className="link">{extra.label}</Link>
         </p>
         <button
           type="button"
@@ -47,7 +51,7 @@ export function Masthead() {
             </li>
           ))}
           <li className="border-t border-rule lg:hidden">
-            <Link href="/newsletter" className="block py-3 font-medium text-forest no-underline hover:underline">Get The Mission Dispatch by email</Link>
+            <Link href={extra.href} className="block py-3 font-medium text-forest no-underline hover:underline">{extra.label}</Link>
           </li>
         </ul>
       </nav>
