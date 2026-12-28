@@ -123,6 +123,19 @@ const rewritten: Record<string, Partial<Record<"capital" | "peoples", string>>> 
   "South Africa": { capital: "Pretoria, Cape Town and Bloemfontein" },
   "Sri Lanka": { capital: "Colombo and Sri Jayewardenepura Kotte" },
   Ukraine: { capital: "Kyiv" },
+  Vietnam: { capital: "Hanoi" },
+  Albania: { capital: "Tirana" },
+  Azerbaijan: { capital: "Baku" },
+  Cyprus: { capital: "Nicosia" },
+  Fiji: { capital: "Suva" },
+  Laos: { capital: "Vientiane" },
+  Libya: { capital: "Tripoli" },
+  Mexico: { capital: "Mexico City" },
+  "San Marino": { capital: "San Marino" },
+  Serbia: { capital: "Belgrade" },
+  Turkmenistan: { capital: "Ashgabat" },
+  Uzbekistan: { capital: "Tashkent" },
+  Vanuatu: { capital: "Port Vila" },
 };
 
 /** "5.253 million HANOI (capital)" becomes a name and a number, largest first. */

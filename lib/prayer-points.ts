@@ -16,7 +16,7 @@ const listed = (text: string) => ({
   source: `World Factbook${text.match(/\((\d{4}(?:-\d{2,4})?)\s*(?:est\.?)?\)\s*$/)?.[1]?.replace(/^/, ", ") ?? ""}`,
 });
 
-/** Subjects in the live UK advice that call for prayer now. The fact says only that the advice mentions them. */
+/** Subjects in the live UK advice that call for prayer now. The fact claims no more than that the advice mentions them. */
 const current: { title: string; pattern: RegExp; subject: string; prayer: (place: string) => string }[] = [
   {
     title: "An end to the fighting",
@@ -57,7 +57,7 @@ function currentPoints(place: string, advice: Advice | null): PrayerPoint[] {
   return current
     .filter(({ pattern }) => pattern.test(text))
     .slice(0, 3)
-    .map(({ title, subject, prayer }) => ({ title, fact: `The UK government’s current travel advice describes ${subject} here.`, source: "GOV.UK travel advice", url: advice.url, prayer: prayer(place) }));
+    .map(({ title, subject, prayer }) => ({ title, fact: `The UK government’s current travel advice mentions ${subject} here.`, source: "GOV.UK travel advice", url: advice.url, prayer: prayer(place) }));
 }
 
 /** Needs shown by the figures, each with how far past the point of concern it is, so the most serious come first. */

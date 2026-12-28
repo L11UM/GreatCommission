@@ -44,7 +44,9 @@ const advice =
   /\b(you|your|you’re|you'll|british|fcdo|foreign office|gov\.uk|embassy|high commission|travell?ers?|tourists?|visitors?|holiday|passport|insurance|uk)\b/i;
 const instruction =
   /^(always|also|allow|arrange|ask|avoid|be|before|beware|call|carry|check|consider|contact|do|don[’']t|during|exercise|familiari[sz]e|find|follow|get|if|in the event|keep|know|learn|leave|listen|look|make|monitor|never|note|observe|plan|prepare|read|register|remain|remember|report|see|seek|sign|slow|stay|take|tell|try|use|vary|watch|when|where possible|for more|more information|sources of)\b/i;
-const vague = /can(?:not|[’']?t| not) be ruled out|globally|dates vary|such as:|including:|:$/i;
+const vague = /globally|dates vary|such as:|including:|:$|could be indiscriminate|disrupt/i;
+/** Where the Foreign Office says only that something is possible, quoting the rest of the section would overstate it. */
+const onlyPossible = /(?:can(?:not|[’']?t| not) be ruled out|no (?:recent )?history of terroris|unlikely)/i;
 const refersBack = /^(however|but|it|its|they|their|these|those|this|that|such|some of these|others|also|as a result|therefore|although)\b/i;
 
 const entities: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", ndash: "–", mdash: "—", rsquo: "’", lsquo: "‘", ldquo: "“", rdquo: "”" };
@@ -79,6 +81,7 @@ const lettersOnly = (text: string) => text.toLowerCase().replace(/[^a-z]/g, "");
 
 /** The sentences in a section that describe the country, up to a limit. */
 export function describing(blocks: Section["blocks"], limit = 340) {
+  if (blocks.some((block) => onlyPossible.test(block.text))) return "";
   const kept: string[] = [];
   let length = 0;
   for (const block of blocks) {
@@ -171,7 +174,8 @@ export function readAdvice(data: unknown, now = new Date()): Advice | null {
     const found: Note[] = [];
     for (const section of list) {
       if (found.length === most) break;
-      if (!relevant(section)) continue;
+      // Notices that GOV.UK puts on many countries at once say nothing about this one.
+      if (!relevant(section) || /^(global|regional) |travel impacts/i.test(section.heading)) continue;
       const text = describing(section.blocks);
       if (text.length > 40) found.push({ heading: /^$|advises? against/i.test(section.heading) ? whole : section.heading, text });
     }

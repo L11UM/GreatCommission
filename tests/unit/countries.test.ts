@@ -79,6 +79,13 @@ describe("the travel advice reader", () => {
     ]);
   });
 
+  it("doesn't make a possible danger sound like a present one", () => {
+    const body = "<h2>Terrorism</h2><h3>Terrorism in Vietnam</h3><p>Terrorist attacks in Vietnam can’t be ruled out.</p><p>Attacks could be indiscriminate including in places visited by foreign nationals.</p>";
+    const delays = "<h2>Global travel impacts due to escalation in the Middle East</h2><p>Escalation in the Middle East has caused widespread travel disruption.</p>";
+    const page = { base_path: "/x", details: { parts: [{ slug: "warnings-and-insurance", body: delays }, { slug: "safety-and-security", body }] } };
+    expect(readAdvice(page, now)!.situation).toEqual([]);
+  });
+
   it("returns nothing for a page it doesn't understand", () => {
     expect(readAdvice({}, now)).toBeNull();
     expect(readAdvice({ base_path: "/x", details: {} }, now)).toBeNull();
