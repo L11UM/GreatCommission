@@ -37,7 +37,7 @@ const whole = "The country as a whole";
 const topics =
   /terroris|politic|protest|demonstration|conflict|military|\bwar\b|kidnap|unrest|violence|tension|security situation|strike|curfew|election|emergency|coup|disaster|weather|flood|earthquake|volcan|cyclone|hurricane|typhoon|tsunami|drought|landmine|piracy|insurgen|outbreak|cholera|ebola|mpox|armed/i;
 const offTopic =
-  /crime|scam|fraud|\blaws?\b|cultur|lgbt|transport|road|taxi|driv|swim|sea travel|air travel|adoption|surrogacy|outdoor|activit|insurance|passport|visa|drug|alcohol|money|get help|leaving|about |travel advice|hik|trek|wildlife|spiking|beach|local time/i;
+  /crime|scam|fraud|\blaws?\b|cultur|lgbt|transport|road|taxi|driv|swim|sea travel|air travel|adoption|surrogacy|outdoor|activit|insurance|passport|visa|drug|alcohol|money|get help|leaving|about |travel advice|hik|trek|wildlife|spiking|beach|local time|british|uk government|^if you|before you|shelter in place|assisted departure|dual national|help from|support/i;
 
 /** Advice to a visitor, or about British people, rather than a description of the country. */
 const advice =
@@ -91,6 +91,7 @@ export function describing(blocks: Section["blocks"], { limit = 340, about }: { 
     for (const sentence of sentences(/[.!?:;]$/.test(block.text) ? block.text : `${block.text}.`)) {
       const wanted =
         sentence.length > 25 &&
+        !sentence.startsWith("(") &&
         !advice.test(sentence) &&
         !instruction.test(sentence) &&
         !vague.test(sentence) &&
@@ -107,31 +108,52 @@ export function describing(blocks: Section["blocks"], { limit = 340, about }: { 
   return kept.join(" ");
 }
 
-/** "Advises against all travel to:" followed by a list becomes one sentence. */
-function warningsFrom(parts: Section[]) {
+const warningLine = /^(?:the )?FCDO (?:now |also |currently |continues to |still )*advises? against/i;
+const mostWarnings = 5;
+
+/**
+ * Every sentence in which the Foreign Office advises against travel. Leaving one out could put someone in danger, so when
+ * there are too many to show, or one can't be read in full, the result says there is more.
+ */
+function warningsFrom(parts: Section[], country: string, alerts: string[]) {
   const found: string[] = [];
-  for (const section of parts) {
-    if (/insurance|about /i.test(section.heading)) continue;
-    const { blocks } = section;
-    blocks.forEach((block, index) => {
-      if (block.kind !== "p" || !/advises? against/i.test(block.text) || /if you|insurance could be/i.test(block.text)) return;
+  parts.forEach((section, at) => {
+    section.blocks.forEach((block, index) => {
+      if (block.kind !== "p" || !warningLine.test(block.text)) return;
       let text = block.text;
       if (/:$/.test(text)) {
         const places: string[] = [];
-        for (let next = index + 1; blocks[next]?.kind === "li"; next += 1) places.push(blocks[next].text.replace(/[.;,]$/, ""));
-        if (!places.length) return;
-        const shown = places.slice(0, 6);
+        for (const next of section.blocks.slice(index + 1)) {
+          if (next.kind !== "li") break;
+          places.push(next.text);
+        }
+        // Sometimes the places are listed under smaller headings that also end in a colon.
+        for (let next = at + 1; !places.length && parts[next]?.heading.endsWith(":"); next += 1) {
+          for (let part = next; parts[part]?.heading.endsWith(":"); part += 1) {
+            const under = parts[part].blocks.filter(({ kind }) => kind === "li").map(({ text: place }) => place);
+            const heading = parts[part].heading.slice(0, -1);
+            if (under.length) places.push(`${under.join(", ")} (${heading[0].toLowerCase()}${heading.slice(1)})`);
+          }
+        }
+        const shown = places.slice(0, 8).map((place) => (sentences(place)[0] ?? place).replace(/[.;,]$/, ""));
         const rest = places.length - shown.length;
-        text = `${text.slice(0, -1)} ${shown.join("; ")}${rest > 0 ? `; and ${rest} other ${rest === 1 ? "area" : "areas"}` : ""}.`;
+        text = shown.length
+          ? `${text.slice(0, -1).replace(/ (?:to )?the following (regions|areas|parts|states|provinces|places)/i, (whole, kind) => (/^ to/i.test(whole) ? ` to these ${kind}` : ` these ${kind}`))}: ${shown.join("; ")}${rest > 0 ? `; and ${rest} more ${rest === 1 ? "area" : "areas"}` : ""}.`
+          : `${text.slice(0, -1)}. The full advice lists them.`;
+      } else {
+        text = sentences(text).filter((one, order) => order === 0 || (!instruction.test(one) && !/\b(we|our|you|your|consular|embassy)\b/i.test(one))).slice(0, 2).join(" ");
+        if (!/[.!?]$/.test(text)) text += ".";
       }
-      text = named(sentences(text).filter((one, order) => !instruction.test(one) && (order === 0 || !/\b(we|our|you|your|consular|embassy)\b/i.test(one))).slice(0, 2).join(" "));
-      if (text && !found.some((one) => lettersOnly(one) === lettersOnly(text))) found.push(text);
+      text = named(text).replace(/; see below\)/, ")");
+      if (!found.some((one) => lettersOnly(one) === lettersOnly(text))) found.push(text);
     });
-  }
-  // The whole-country warning says everything, so the places under it are not repeated.
-  const whole = found.find((text) => /against all travel to (?:the whole of )?[^;:]*(?:because|due|\.)/i.test(text) && !/(part|border|within|area|region|state|province)s?\b/i.test(text.split(/because|due|\./i)[0]));
-  if (whole) return [whole];
-  return found.length > 4 ? [...found.slice(0, 4), "It also advises against travel to other areas. Read the full advice before making any plans."] : found;
+  });
+  // When the warning covers the whole country, the places under it add nothing.
+  const name = country.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const everywhere = country && found.find((text) => new RegExp(`against all travel to (?:the whole of |all of )?(?:the )?${name}(?=[ .,])(?! ?[’'])`, "i").test(text) && !/except|other than/i.test(sentences(text)[0]));
+  if (everywhere) return [everywhere];
+  if (!found.length && alerts.length) return ["The UK Foreign Office advises against travel to at least part of this country. Read the full advice before making any plans."];
+  return found.length > mostWarnings ? [...found.slice(0, mostWarnings), "It also advises against travel to other areas. Read the full advice before making any plans."] : found;
 }
 
 const news =
@@ -164,7 +186,7 @@ export function readAdvice(data: unknown, now = new Date()): Advice | null {
   const page = data as {
     base_path?: string;
     public_updated_at?: string;
-    details?: { parts?: { slug: string; body: string }[]; change_history?: { note?: string; public_timestamp?: string }[]; updated_at?: string };
+    details?: { country?: { name?: string }; alert_status?: string[]; parts?: { slug: string; body: string }[]; change_history?: { note?: string; public_timestamp?: string }[]; updated_at?: string };
   };
   const parts = page?.details?.parts;
   if (!page.base_path || !Array.isArray(parts)) return null;
@@ -176,7 +198,7 @@ export function readAdvice(data: unknown, now = new Date()): Advice | null {
     for (const section of list) {
       if (found.length === most) break;
       // Notices that GOV.UK puts on many countries at once say nothing about this one.
-      if (!relevant(section) || /^(global|regional) |travel impacts/i.test(section.heading)) continue;
+      if (!relevant(section) || /^global |travel impacts|:$/i.test(section.heading)) continue;
       const text = describing(section.blocks, { about });
       if (text) found.push({ heading: /^$|advises? against/i.test(section.heading) ? whole : section.heading, text });
     }
@@ -185,7 +207,7 @@ export function readAdvice(data: unknown, now = new Date()): Advice | null {
   const onTopic = ({ heading, parent }: Section) => topics.test(heading) || (topics.test(parent) && !offTopic.test(heading));
   const warnings = body("warnings-and-insurance");
   const gathered = [
-    ...notes(warnings, (section) => !offTopic.test(section.heading) || topics.test(section.heading), 2),
+    ...notes(warnings, (section) => !offTopic.test(section.heading) || (topics.test(section.heading) && !/british|^if you|support/i.test(section.heading)), 3),
     ...notes(body("safety-and-security"), onTopic, 4),
     // Gangs and armed groups are often filed under crime, among advice about pickpockets.
     ...notes(body("safety-and-security"), ({ heading, parent }) => /crime|gang/i.test(`${parent} ${heading}`) && !/scam|fraud|drug/i.test(heading), 1, /\bgangs?\b|armed group|cartel|homicide|murder rate/i),
@@ -200,7 +222,7 @@ export function readAdvice(data: unknown, now = new Date()): Advice | null {
   return {
     url: `https://www.gov.uk${page.base_path}`,
     updated: history[0]?.public_timestamp ?? page.public_updated_at ?? "",
-    warnings: warningsFrom(warnings),
+    warnings: warningsFrom(warnings, page.details?.country?.name ?? "", page.details?.alert_status ?? []),
     situation,
     changes: changesFrom(history, now),
   };

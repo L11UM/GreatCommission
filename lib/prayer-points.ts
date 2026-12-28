@@ -32,7 +32,7 @@ const current: { title: string; pattern: RegExp; subject: string; prayer: (place
   },
   {
     title: "Justice and calm",
-    pattern: /\bprotests?\b|\bdemonstrations?\b|\bunrest\b|state of emergency|\bcurfew/i,
+    pattern: /\bprotests?\b|\bdemonstrations?\b|\bunrest\b/i,
     subject: "protests or political unrest",
     prayer: (place) => `God of justice, hear those in ${place} who have been wronged. Keep streets safe, restrain violence on every side, and give leaders the humility to listen.`,
   },

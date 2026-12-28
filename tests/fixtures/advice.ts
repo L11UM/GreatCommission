@@ -1,5 +1,5 @@
 /**
- * Shortened copies of two GOV.UK travel advice pages, as its content API returned them on December 28, 2026.
+ * Shortened copies of four GOV.UK travel advice pages, as they stood on December 28, 2026.
  * Contains public sector information licensed under the Open Government Licence v3.0.
  */
 const fcdo = '<abbr title="Foreign, Commonwealth &amp; Development Office">FCDO</abbr>';
@@ -8,6 +8,7 @@ export const sudan = {
   base_path: "/foreign-travel-advice/sudan",
   public_updated_at: "2026-05-11T15:07:13Z",
   details: {
+    country: { name: "Sudan" },
     alert_status: ["avoid_all_travel_to_parts"],
     change_history: [
       { note: "Updated information on operations in Sudanese airports ('Safety and security' page).", public_timestamp: "2026-05-11T15:07:13Z" },
@@ -31,6 +32,7 @@ export const nigeria = {
   base_path: "/foreign-travel-advice/nigeria",
   public_updated_at: "2026-12-17T10:43:21Z",
   details: {
+    country: { name: "Nigeria" },
     alert_status: ["avoid_all_travel_to_parts", "avoid_all_but_essential_travel_to_parts"],
     change_history: [
       { note: "Updated information about overseas adoption, including restrictions on adopting children from Nigeria (‘Safety and security’ page).\r\n\r\n", public_timestamp: "2026-12-17T10:43:21Z" },
@@ -52,6 +54,36 @@ export const nigeria = {
       {
         slug: "regional-risks",
         body: `<p>Insecurity is increasing across Nigeria. Kidnapping, violent crime, and intercommunal violence occur throughout all regions of Nigeria. You should also read <a href="/x">${fcdo}’s overall travel advice</a>.</p>\n\n<h2 id="north-east-nigeria">North East Nigeria</h2>\n\n<p>${fcdo} advises against all travel to:</p>\n\n<ul>\n <li>Borno State</li></ul>\n\n<p>There is a high and increasing threat from Boko Haram or Islamic State West Africa, particularly around transport hubs, religious areas and large gatherings. Humanitarian personnel, vehicles, supplies and infrastructure can be targeted by terrorists and criminals.</p>\n\n<p>There is a high threat of kidnap and violent attacks. Intercommunal tensions can lead to outbreaks of violence. During the dry season, between March and November, when roads are more easily accessible this risk is heightened. </p>\n\n<p>Regular military operations are ongoing in Adamawa, Borno and Yobe states. There is a risk of retaliatory attacks.</p>\n\n<p>If you’re in the north-east against ${fcdo} advice, keep in touch with the authorities.</p>\n\n<h2 id="north-west-nigeria">North West Nigeria</h2>\n\n<p>Banditry and violent attacks are frequent and there is a high threat of kidnap. Transport routes can be vulnerable to attacks by bandits and armed groups. If you’re travelling in the north-west against ${fcdo} advice, be extremely cautious and monitor local media.</p>`,
+      },
+    ],
+  },
+};
+
+export const ukraine = {
+  base_path: "/foreign-travel-advice/ukraine",
+  details: {
+    country: { name: "Ukraine" },
+    alert_status: ["avoid_all_travel_to_parts", "avoid_all_but_essential_travel_to_parts"],
+    change_history: [],
+    parts: [
+      {
+        slug: "warnings-and-insurance",
+        body: `<h2>Areas where ${fcdo} advises against travel</h2><h3>Crimea</h3><p>${fcdo} advises against all travel to Crimea. </p><h3>Border with Belarus</h3><p>${fcdo} advises against all travel to within 50km of the border with Belarus in the following regions:</p><ul><li><p>Volyn</p></li><li><p>Rivne</p></li><li><p>Zhytomyr</p></li></ul><h3>All other regions of Ukraine</h3><p>${fcdo} advises against all travel to all other regions of Ukraine (with the exception of some Western regions; see below).</p><h2>Areas where ${fcdo} advises against all but essential travel</h2><p>${fcdo} advises against all but essential travel to the following regions in western Ukraine:</p><h3>All parts:</h3><ul><li>Zakarpattia</li><li>Lviv</li></ul><h3>Parts further than 50km from the border with Belarus:</h3><p>(see Border with Belarus above)</p><ul><li>Volyn</li></ul><h2>Russian invasion of Ukraine</h2><p>Russia continues to invade Ukraine. Russian missile and drone attacks take place frequently across the country.</p><p>There is an ongoing risk of harm to British nationals. While these are more frequent where ${fcdo} advises against all travel, they can also happen in the western regions.</p><h2>British nationals fighting in Ukraine</h2><p>The risk to life, or of maltreatment, is high.</p>`,
+      },
+    ],
+  },
+};
+
+export const israel = {
+  base_path: "/foreign-travel-advice/israel",
+  details: {
+    country: { name: "Israel" },
+    alert_status: ["avoid_all_travel_to_parts", "avoid_all_but_essential_travel_to_parts"],
+    change_history: [],
+    parts: [
+      {
+        slug: "warnings-and-insurance",
+        body: `<h2>Areas where ${fcdo} advises against travel</h2><h3>Gaza</h3><p>${fcdo} advises against all travel to Gaza</p><h3>Areas near Gaza</h3><p>${fcdo} advises against all travel within 500m of the border with Gaza</p><h3>The West Bank</h3><p>${fcdo} advises against all travel to:</p><ul><li>Tulkarm Governorate, Jenin Governorate, and Tubas Governorate except Route 90</li></ul><h2>Regional tensions</h2><p>The context in the Middle East remains deeply unpredictable and the risk of sudden escalation is high.</p>`,
       },
     ],
   },

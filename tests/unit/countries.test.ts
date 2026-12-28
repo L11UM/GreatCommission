@@ -4,7 +4,7 @@ import { needsCare, sendersFor } from "@/lib/going";
 import { findNation, nations } from "@/lib/nations";
 import { prayerPoints } from "@/lib/prayer-points";
 import { readAdvice } from "@/lib/travel-advice";
-import { nigeria, sudan } from "../fixtures/advice";
+import { israel, nigeria, sudan, ukraine } from "../fixtures/advice";
 
 const now = new Date("2026-12-28T12:00:00Z");
 
@@ -58,8 +58,27 @@ describe("the travel advice reader", () => {
     expect(advice.situation.map((note) => note.text).join(" ")).toContain("several ceasefires");
   });
 
+  it("never takes one region's warning for the whole", () => {
+    expect(readAdvice(ukraine, now)!.warnings).toEqual([
+      "The UK Foreign Office advises against all travel to Crimea.",
+      "The UK Foreign Office advises against all travel to within 50km of the border with Belarus in these regions: Volyn; Rivne; Zhytomyr.",
+      "The UK Foreign Office advises against all travel to all other regions of Ukraine (with the exception of some Western regions).",
+      "The UK Foreign Office advises against all but essential travel to these regions in western Ukraine: Zakarpattia, Lviv (all parts); Volyn (parts further than 50km from the border with Belarus).",
+    ]);
+    expect(readAdvice(ukraine, now)!.situation.map((note) => note.heading)).toEqual(["Russian invasion of Ukraine"]);
+    const advice = readAdvice(israel, now)!;
+    expect(advice.warnings).toHaveLength(3);
+    expect(advice.warnings[0]).toBe("The UK Foreign Office advises against all travel to Gaza.");
+    expect(advice.situation[0].heading).toBe("Regional tensions");
+  });
+
+  it("still warns when it can't read the warning", () => {
+    const page = { base_path: "/x", details: { alert_status: ["avoid_all_travel_to_whole_country"], parts: [{ slug: "warnings-and-insurance", body: "<h2>New layout</h2>" }] } };
+    expect(readAdvice(page, now)!.warnings[0]).toContain("advises against travel to at least part of this country");
+  });
+
   it("turns a list of places into a sentence", () => {
-    expect(readAdvice(nigeria, now)!.warnings[0]).toBe("The UK Foreign Office advises against all travel to Borno State; Yobe State; Adamawa State; Gombe State.");
+    expect(readAdvice(nigeria, now)!.warnings[0]).toBe("The UK Foreign Office advises against all travel to: Borno State; Yobe State; Adamawa State; Gombe State.");
   });
 
   it("describes the country and leaves out advice to visitors", () => {
@@ -90,7 +109,7 @@ describe("the travel advice reader", () => {
     const warning = "<h2>FCDO advises against travel</h2><p>FCDO advises against all travel to Haiti due to the volatile security situation. Our ability to provide consular assistance is severely limited.</p>";
     const crime = "<h2>Crime</h2><p>Pickpocketing is common in markets.</p><p>Armed gangs control large parts of the capital. Keep your car doors locked.</p>";
     const quakes = "<h2>Extreme weather and natural disasters</h2><h3>Earthquakes</h3><p>Earthquakes are a risk in Haiti. The US Federal Emergency Management Agency website has advice about what to do.</p>";
-    const advice = readAdvice({ base_path: "/x", details: { parts: [{ slug: "warnings-and-insurance", body: warning }, { slug: "safety-and-security", body: crime + quakes }] } }, now)!;
+    const advice = readAdvice({ base_path: "/x", details: { country: { name: "Haiti" }, parts: [{ slug: "warnings-and-insurance", body: warning }, { slug: "safety-and-security", body: crime + quakes }] } }, now)!;
     expect(advice.warnings).toEqual(["The UK Foreign Office advises against all travel to Haiti due to the volatile security situation."]);
     expect(advice.situation.map((note) => note.text)).toEqual(["Earthquakes are a risk in Haiti.", "Armed gangs control large parts of the capital."]);
   });
