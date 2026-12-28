@@ -139,14 +139,15 @@ const rewritten: Record<string, Partial<Record<"capital" | "peoples", string>>> 
 };
 
 /** "5.253 million HANOI (capital)" becomes a name and a number, largest first. */
-function cityList(text: string | null) {
+function cityList(text: string | null, capital: string | null) {
   const value = reword(tidy(text)?.replace(/\bnote\b.*$/i, "") ?? null);
   if (!value) return [];
   return [...value.matchAll(/(\d[\d.,]*)( million)? ([^,;(]+?)(?: \([^)]*\))*(?=,|;| \(\d{4}|$)/g)]
     .map(([, amount, million, city]) => ({
-      name: city === city.toUpperCase() ? city.toLowerCase().replace(/(^|[\s'’-])\p{L}/gu, (letter) => letter.toUpperCase()).replace(/, D\.c\./, ", D.C.") : city.trim().replace(/-(?:Newark|Long Beach-Santa Ana|Fort Worth)$/, ""),
+      name: capital && city.toLowerCase() === capital.toLowerCase() ? capital : city === city.toUpperCase() ? city.toLowerCase().replace(/(^|[\s'’-])\p{L}/gu, (letter) => letter.toUpperCase()).replace(/, D\.c\./, ", D.C.") : city.trim().replace(/-(?:Newark|Long Beach-Santa Ana|Fort Worth)$/, ""),
       people: Math.round(Number(amount.replaceAll(",", "")) * (million ? 1e6 : 1)),
     }))
+    .map((city) => ({ ...city, name: city.name.replace(/^Port-Of-Spain$/, "Port of Spain").replace(/^Nur-Sultan$/, "Astana").replace(/ Es /, " es ") }))
     .filter((city) => city.people > 0)
     .sort((one, two) => two.people - one.people)
     .slice(0, 4);
@@ -215,7 +216,7 @@ for (const name of unMemberStates) {
     languages: list(people("Languages", "Languages") ?? people("Languages")),
     religions: list(people("Religions")),
     peoples: rewritten[name]?.peoples ?? list(people("Ethnic groups")),
-    cities: cityList(people("Major urban areas - population")),
+    cities: cityList(people("Major urban areas - population"), tidy(raw(data, "Government", "Capital", "name"))?.replace(/\s*[(;,].*$/, "") ?? null),
     medianAge: figure(people("Median age", "total")),
     under15: under15 && { value: under15.value, year: over65?.year ?? null },
     over65,

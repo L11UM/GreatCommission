@@ -41,7 +41,7 @@ const offTopic =
 
 /** Advice to a visitor, or about British people, rather than a description of the country. */
 const advice =
-  /\b(you|your|you’re|you'll|british|fcdo|foreign office|gov\.uk|embassy|high commission|travell?ers?|tourists?|visitors?|holiday|passport|insurance|uk)\b/i;
+  /\b(you|your|you’re|you'll|british|fcdo|foreign office|gov\.uk|embassy|high commission|travell?ers?|tourists?|visitors?|holiday|passport|insurance|uk|we|our|consular|website|advice|instructions|follow)\b/i;
 const instruction =
   /^(always|also|allow|arrange|ask|avoid|be|before|beware|call|carry|check|consider|contact|do|don[’']t|during|exercise|familiari[sz]e|find|follow|get|if|in the event|keep|know|learn|leave|listen|look|make|monitor|never|note|observe|plan|prepare|read|register|remain|remember|report|see|seek|sign|slow|stay|take|tell|try|use|vary|watch|when|where possible|for more|more information|sources of)\b/i;
 const vague = /globally|dates vary|such as:|including:|:$|could be indiscriminate|disrupt/i;
@@ -80,7 +80,7 @@ const named = (text: string) => text.replace(/^(?:The )?FCDO\b/, "The UK Foreign
 const lettersOnly = (text: string) => text.toLowerCase().replace(/[^a-z]/g, "");
 
 /** The sentences in a section that describe the country, up to a limit. */
-export function describing(blocks: Section["blocks"], limit = 340) {
+export function describing(blocks: Section["blocks"], { limit = 340, about }: { limit?: number; about?: RegExp } = {}) {
   if (blocks.some((block) => onlyPossible.test(block.text))) return "";
   const kept: string[] = [];
   let length = 0;
@@ -94,6 +94,7 @@ export function describing(blocks: Section["blocks"], limit = 340) {
         !advice.test(sentence) &&
         !instruction.test(sentence) &&
         !vague.test(sentence) &&
+        (!about || about.test(sentence)) &&
         (previousKept || !refersBack.test(sentence));
       previousKept = false;
       if (!wanted) continue;
@@ -123,7 +124,7 @@ function warningsFrom(parts: Section[]) {
         const rest = places.length - shown.length;
         text = `${text.slice(0, -1)} ${shown.join("; ")}${rest > 0 ? `; and ${rest} other ${rest === 1 ? "area" : "areas"}` : ""}.`;
       }
-      text = named(sentences(text).filter((one) => !instruction.test(one)).slice(0, 2).join(" "));
+      text = named(sentences(text).filter((one, order) => !instruction.test(one) && (order === 0 || !/\b(we|our|you|your|consular|embassy)\b/i.test(one))).slice(0, 2).join(" "));
       if (text && !found.some((one) => lettersOnly(one) === lettersOnly(text))) found.push(text);
     });
   }
@@ -170,14 +171,14 @@ export function readAdvice(data: unknown, now = new Date()): Advice | null {
   const body = (slug: string) => sections(parts.find((part) => part.slug === slug)?.body ?? "");
   const history = page.details?.change_history ?? [];
 
-  const notes = (list: Section[], relevant: (section: Section) => boolean, most: number) => {
+  const notes = (list: Section[], relevant: (section: Section) => boolean, most: number, about?: RegExp) => {
     const found: Note[] = [];
     for (const section of list) {
       if (found.length === most) break;
       // Notices that GOV.UK puts on many countries at once say nothing about this one.
       if (!relevant(section) || /^(global|regional) |travel impacts/i.test(section.heading)) continue;
-      const text = describing(section.blocks);
-      if (text.length > 40) found.push({ heading: /^$|advises? against/i.test(section.heading) ? whole : section.heading, text });
+      const text = describing(section.blocks, { about });
+      if (text) found.push({ heading: /^$|advises? against/i.test(section.heading) ? whole : section.heading, text });
     }
     return found;
   };
@@ -186,6 +187,8 @@ export function readAdvice(data: unknown, now = new Date()): Advice | null {
   const gathered = [
     ...notes(warnings, (section) => !offTopic.test(section.heading) || topics.test(section.heading), 2),
     ...notes(body("safety-and-security"), onTopic, 4),
+    // Gangs and armed groups are often filed under crime, among advice about pickpockets.
+    ...notes(body("safety-and-security"), ({ heading, parent }) => /crime|gang/i.test(`${parent} ${heading}`) && !/scam|fraud|drug/i.test(heading), 1, /\bgangs?\b|armed group|cartel|homicide|murder rate/i),
     ...notes(body("regional-risks"), (section) => !offTopic.test(section.heading), 4),
     ...notes(body("health"), ({ heading }) => /outbreak|cholera|ebola|mpox|polio|marburg/i.test(heading), 1),
   ];

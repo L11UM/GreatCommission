@@ -86,6 +86,15 @@ describe("the travel advice reader", () => {
     expect(readAdvice(page, now)!.situation).toEqual([]);
   });
 
+  it("finds gangs among the advice about crime, and leaves out embassy news", () => {
+    const warning = "<h2>FCDO advises against travel</h2><p>FCDO advises against all travel to Haiti due to the volatile security situation. Our ability to provide consular assistance is severely limited.</p>";
+    const crime = "<h2>Crime</h2><p>Pickpocketing is common in markets.</p><p>Armed gangs control large parts of the capital. Keep your car doors locked.</p>";
+    const quakes = "<h2>Extreme weather and natural disasters</h2><h3>Earthquakes</h3><p>Earthquakes are a risk in Haiti. The US Federal Emergency Management Agency website has advice about what to do.</p>";
+    const advice = readAdvice({ base_path: "/x", details: { parts: [{ slug: "warnings-and-insurance", body: warning }, { slug: "safety-and-security", body: crime + quakes }] } }, now)!;
+    expect(advice.warnings).toEqual(["The UK Foreign Office advises against all travel to Haiti due to the volatile security situation."]);
+    expect(advice.situation.map((note) => note.text)).toEqual(["Earthquakes are a risk in Haiti.", "Armed gangs control large parts of the capital."]);
+  });
+
   it("returns nothing for a page it doesn't understand", () => {
     expect(readAdvice({}, now)).toBeNull();
     expect(readAdvice({ base_path: "/x", details: {} }, now)).toBeNull();

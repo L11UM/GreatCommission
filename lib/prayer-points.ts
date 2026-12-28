@@ -26,8 +26,8 @@ const current: { title: string; pattern: RegExp; subject: string; prayer: (place
   },
   {
     title: "Protection from violence",
-    pattern: /\bkidnap|terrorists? (?:groups? )?(?:are|is) (?:very )?likely|terrorist attacks? (?:in [^.]* )?(?:are|is) (?:very )?likely|threat from [A-Z]|\bbanditry\b|intercommunal violence|\binsurgen/,
-    subject: "kidnapping, terrorism or armed groups",
+    pattern: /\bkidnap|terrorists? (?:groups? )?(?:are|is) (?:very )?likely|terrorist attacks? (?:in [^.]* )?(?:are|is) (?:very )?likely|threat from [A-Z]|\bbanditry\b|intercommunal violence|\binsurgen|\b[Aa]rmed (?:gangs?|groups?|criminal)|\b[Gg]ang(?:s|\s+violence)\b|\b[Cc]artels?\b/,
+    subject: "kidnapping, terrorism, gangs or armed groups",
     prayer: (place) => `Father, protect people in ${place} who live with the fear of violence. Bring home those who have been taken. Turn the hearts of those who do harm, and bring them to repentance.`,
   },
   {
