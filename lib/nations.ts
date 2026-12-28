@@ -1,3 +1,5 @@
+import { slugify } from "./slug";
+
 /** The 193 member states of the United Nations, in English short form, alphabetical. */
 export const unMemberStates = [
   "Afghanistan", "Albania", "Algeria", "Andorra", "Angola", "Antigua and Barbuda", "Argentina", "Armenia", "Australia",
@@ -22,3 +24,41 @@ export const unMemberStates = [
   "Türkiye", "Turkmenistan", "Tuvalu", "Uganda", "Ukraine", "United Arab Emirates", "United Kingdom", "United States",
   "Uruguay", "Uzbekistan", "Vanuatu", "Venezuela", "Vietnam", "Yemen", "Zambia", "Zimbabwe",
 ] as const;
+
+export type Nation = { name: string; slug: string; inText: string; operationWorld: string };
+
+/** Names that take "the" in a sentence. */
+const withArticle = new Set([
+  "Bahamas", "Central African Republic", "Comoros", "Democratic Republic of the Congo", "Dominican Republic", "Gambia",
+  "Maldives", "Marshall Islands", "Netherlands", "Philippines", "Solomon Islands", "United Arab Emirates",
+  "United Kingdom", "United States",
+]);
+
+/** Operation World's page names, where they differ from ours. Checked against its country list on December 28, 2026. */
+const operationWorldNames: Record<string, string> = {
+  Bahamas: "bahamas-the",
+  China: "china-peoples-republic",
+  Congo: "congo-republic-of",
+  "Côte d’Ivoire": "cote-divoire",
+  "Democratic Republic of the Congo": "congo-democratic-republic-of",
+  Gambia: "gambia-the",
+  Micronesia: "micronesia-federated-states-of",
+  "North Korea": "korea-democratic-peoples-rep",
+  "Saint Kitts and Nevis": "saint-kitts-nevis",
+  "Saint Vincent and the Grenadines": "saint-vincent",
+  "Sao Tome and Principe": "sao-tome-principe",
+  "South Korea": "korea-republic-of",
+  "Trinidad and Tobago": "trinidad-tobago",
+  Türkiye: "turkey",
+  "United Kingdom": "united-kingdom-of-gb-ni",
+  "United States": "united-states-of-america",
+};
+
+export const nations: Nation[] = unMemberStates.map((name) => ({
+  name,
+  slug: slugify(name),
+  inText: withArticle.has(name) ? `the ${name}` : name,
+  operationWorld: `https://operationworld.org/locations/${operationWorldNames[name] ?? slugify(name)}/`,
+}));
+
+export const findNation = (slug: string) => nations.find((nation) => nation.slug === slug);

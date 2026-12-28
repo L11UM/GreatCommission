@@ -2,7 +2,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 import { baseURL } from "../../playwright.config";
 
-const pages = ["/", "/news", "/news/search", "/news/category/bible-translation", "/field-reports", "/explore", "/become-a-missionary", "/resources", "/give", "/store", "/newsletter", "/about", "/contact", "/editorial-standards", "/privacy"];
+const pages = ["/", "/news", "/news/search", "/news/category/bible-translation", "/field-reports", "/pray", "/pray/vietnam", "/pray/cote-d-ivoire", "/explore", "/become-a-missionary", "/resources", "/give", "/store", "/newsletter", "/bible-in-any-language", "/for-churches", "/good-news", "/about", "/contact", "/editorial-standards", "/privacy"];
 
 for (const path of pages) {
   test(`${path} is complete, accessible and fits every screen`, async ({ page }) => {
@@ -29,7 +29,32 @@ for (const path of pages) {
   });
 }
 
+test("today's nation follows the visitor's own date", async ({ browser }) => {
+  // 05:30 on January 1 in London is still December 31 in Phoenix.
+  for (const [timezoneId, nation] of [["Europe/London", "Afghanistan"], ["America/Phoenix", "Zimbabwe"]]) {
+    const context = await browser.newContext({ timezoneId, baseURL });
+    const page = await context.newPage();
+    await page.clock.setFixedTime(new Date("2027-01-01T05:30:00Z"));
+    await page.goto("/pray");
+    await expect(page.locator("article h2")).toHaveText(nation);
+    await page.goto("/");
+    await expect(page.locator("#nations")).toHaveText(`Today we pray for ${nation}`);
+    await context.close();
+  }
+});
+
+test("the prayer calendar is served as a calendar", async ({ request }) => {
+  const response = await request.get("/pray-calendar");
+  expect(response.headers()["content-type"]).toContain("text/calendar");
+  expect((await response.text()).startsWith("BEGIN:VCALENDAR")).toBe(true);
+});
+
+test("an unknown nation is a 404", async ({ request }) => {
+  expect((await request.get("/pray/atlantis")).status()).toBe(404);
+});
+
 test("every internal link leads to a real page", async ({ page, request }) => {
+  test.setTimeout(180_000);
   const links = new Set<string>();
   for (const path of pages) {
     await page.goto(path);

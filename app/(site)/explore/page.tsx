@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
+import { NationsWall } from "@/components/nations-wall";
 import { DispatchBand } from "@/components/signup";
 import { OutsideLinks, PageTitle } from "@/components/story";
-import { unMemberStates } from "@/lib/nations";
 
 export const revalidate = 60;
 export const metadata: Metadata = {
@@ -15,12 +15,19 @@ export default function Explore() {
     <>
       <PageTitle title="Explore the nations">
         <p>
-          We’re building a searchable directory of countries, regions and people groups, with Bible translation progress,
-          related resources and ways to pray. It isn’t ready yet. These organizations already do this work well.
+          Choose a nation to pray for it and find out more. A fuller directory, with people groups and Bible translation
+          progress, is still to come. Until then, the organizations below already do that work well.
         </p>
       </PageTitle>
-      <section aria-labelledby="start" className="page">
-        <h2 id="start" className="front mb-4 text-[length:var(--text-section)]">Where to look now</h2>
+      <section aria-labelledby="names" className="bg-forest py-14 text-paper md:py-20">
+        <div className="page">
+          <h2 id="names" className="mb-8 text-[length:var(--text-title)]">193 member states of the United Nations</h2>
+          <NationsWall />
+          <p className="mt-8 max-w-[44rem]">This list follows UN membership, so it leaves out territories and places that are not member states.</p>
+        </div>
+      </section>
+      <section aria-labelledby="start" className="page mt-20">
+        <h2 id="start" className="front mb-4 text-[length:var(--text-section)]">Learn more</h2>
         <OutsideLinks
           items={[
             { name: "Joshua Project", url: "https://joshuaproject.net/", note: "Research on people groups worldwide, including which ones it classifies as unreached and why." },
@@ -45,16 +52,6 @@ export default function Explore() {
               Source: <a className="link" href="https://joshuaproject.net/help/definitions" rel="noopener">Joshua Project definitions</a>, checked December 28, 2026
             </p>
           </div>
-        </div>
-      </section>
-      <section aria-labelledby="names" className="mt-20 bg-forest py-14 text-paper md:py-20">
-        <div className="page">
-          <h2 id="names" className="mb-8 text-[length:var(--text-title)]">193 member states of the United Nations</h2>
-          <ul className="nations">{unMemberStates.map((name) => <li key={name}>{name} </li>)}</ul>
-          <p className="mt-8 max-w-[44rem]">
-            This list follows UN membership, so it leaves out territories and places that are not member states. The
-            directory will cover them too.
-          </p>
         </div>
       </section>
       <DispatchBand source="explore" />

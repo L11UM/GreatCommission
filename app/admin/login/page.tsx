@@ -18,7 +18,7 @@ export default function Login() {
             </AdminForm>
           </div>
         ) : (
-          <p className="mt-8 border-l-4 border-ochre py-1 pl-4">The database isn’t connected. Add the Supabase settings from .env.example, then restart the site.</p>
+          <p className="mt-8 border-l-4 border-ochre py-1 pl-4">The database isn’t connected. Add the Supabase settings listed in docs/SETUP.md, then redeploy the site.</p>
         )}
       </div>
     </main>

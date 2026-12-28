@@ -6,6 +6,14 @@ Homepage, News, Field Reports, Resources, newsletter signup, About, Contact, Edi
 
 Remaining before launch: connect the real services, review the launch drafts, add first articles and licensed photos, and write the statement of faith.
 
+## Things people can use (built)
+
+- **Pray for the nations:** one nation a day, a page for each of the 193 UN member states, and a calendar to subscribe to. The rotation starts again with Afghanistan on January 1, 2027. The prayers make no claims about conditions in a country, because those would need a source.
+- **The Bible in any language**, **For churches** and **The good news**
+- **Questions to ask a sending organization**, on Become a Missionary
+
+Scripture is quoted from the World English Bible, which is in the public domain. Country links go to Operation World, whose terms don't allow its text to be copied here.
+
 ## Phase 2: Missions Discovery
 
 - Country and region directory, people groups, Bible translation and prayer. An interactive map may follow.

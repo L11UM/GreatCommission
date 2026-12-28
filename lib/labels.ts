@@ -2,6 +2,7 @@ export const primaryNav = [
   { href: "/", label: "Home" },
   { href: "/news", label: "News" },
   { href: "/field-reports", label: "Field Reports" },
+  { href: "/pray", label: "Pray" },
   { href: "/explore", label: "Explore" },
   { href: "/become-a-missionary", label: "Become a Missionary" },
   { href: "/resources", label: "Resources" },

@@ -144,5 +144,4 @@ export function movesFor(status: Status, role: Role): Move[] {
   }[status];
 }
 
-export const slugify = (value: string) =>
-  value.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 80).replace(/-+$/, "");
+export { slugify } from "./slug";
