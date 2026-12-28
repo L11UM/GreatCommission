@@ -9,7 +9,7 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
-  // Public pages use timed revalidation with on-demand clearing. See "Decisions" in the README.
+  // Public pages use timed revalidation with on-demand clearing. See "Decisions" in docs/DEVELOPMENT.md.
   cacheComponents: false,
   poweredByHeader: false,
   images: {

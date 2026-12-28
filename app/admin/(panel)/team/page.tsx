@@ -12,7 +12,7 @@ export default async function Team() {
   return (
     <>
       <h1 className="text-[2.6rem]">Team</h1>
-      <p className="mt-2 max-w-[42rem]">Contributors write articles and suggest resources. Editors also approve, publish and handle missionary records. Administrators also manage the team and see subscribers. To add someone, create their account as the README describes, then set their role here.</p>
+      <p className="mt-2 max-w-[42rem]">Contributors write articles and suggest resources. Editors also approve, publish and handle missionary records. Administrators also manage the team and see subscribers. To add someone, add them in Supabase under Authentication, then Users, and set their role here.</p>
       <ul className="mt-6">
         {(data ?? []).map((person) => (
           <li key={person.id} className="border-t border-rule py-4">

@@ -2,7 +2,11 @@ import "server-only";
 
 const read = (name: string) => process.env[name]?.trim() || undefined;
 
-export const siteUrl = (read("NEXT_PUBLIC_SITE_URL") ?? "http://localhost:3000").replace(/\/$/, "");
+// Vercel supplies the production address, so links and previews are right before a custom domain is set.
+const vercelAddress = read("VERCEL_PROJECT_PRODUCTION_URL");
+export const siteUrl = (
+  read("NEXT_PUBLIC_SITE_URL") ?? (vercelAddress ? `https://${vercelAddress}` : "http://localhost:3000")
+).replace(/\/$/, "");
 
 export const supabaseEnv = () => {
   const url = read("SUPABASE_URL");
