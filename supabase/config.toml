@@ -1,0 +1,13 @@
+project_id = "great-commission-network"
+
+[db]
+major_version = 17
+
+[db.seed]
+enabled = true
+sql_paths = ["./seed.sql", "./launch_content.sql"]
+
+[auth]
+site_url = "http://localhost:3000"
+# Staff accounts are created by an administrator, never by signing up.
+enable_signup = false
