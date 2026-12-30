@@ -250,7 +250,7 @@ export default async function NationPage({ params }: Props) {
           <Step number={6} title="Train, raise support and go">
             <p>
               Learn how to live in another culture and share your faith well. Build a group who will pray, give and stay in touch. Your organization will help you set a budget.{" "}
-              <Link className="link" href="/become-a-missionary#help">Find training</Link>
+              <Link className="link" href="/become-a-missionary/path">See the whole path</Link>
             </p>
           </Step>
         </ol>
@@ -259,7 +259,7 @@ export default async function NationPage({ params }: Props) {
             <h3 className="text-[1.65rem]">If you can’t go</h3>
             <p className="mt-2">
               Pray through this page each week with a friend. Welcome students, workers and refugees from {place} who live near you. Ask your church whether it could support
-              someone who is going.
+              someone who is going, or <Link className="link" href="/care-team">build a care team</Link> for someone already there.
             </p>
           </div>
           <div>

@@ -4,6 +4,8 @@ import { primaryNav } from "@/lib/labels";
 const use = [
   { href: "/pray", label: "Pray for the nations" },
   { href: "/bible-in-any-language", label: "The Bible in any language" },
+  { href: "/become-a-missionary/path", label: "From maybe to sent" },
+  { href: "/care-team", label: "Build a care team" },
   { href: "/for-churches", label: "For churches" },
   { href: "/good-news", label: "The good news" },
 ];

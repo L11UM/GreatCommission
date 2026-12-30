@@ -18,6 +18,8 @@ export default function Privacy() {
           <p>We keep your email address, the wording you agreed to, the page you signed up on, and when you signed up, confirmed or unsubscribed. We use it only to send The Mission Dispatch. Every email has an unsubscribe link.</p>
           <h2>If you write to us</h2>
           <p>We keep your name, email address and message so we can reply. Editors can read it.</p>
+          <h2>If you follow the path</h2>
+          <p>The steps you tick on <Link href="/become-a-missionary/path">From maybe to sent</Link> are saved only in your own browser. They aren’t sent to us. You can clear them at the bottom of that page. Anyone who uses the same browser could see them.</p>
           <h2>Preventing abuse</h2>
           <p>Our forms count attempts from each connection to block spam. We store a scrambled code that changes daily, not your network address, and clear out old codes as new ones come in.</p>
           <h2>Services we use</h2>

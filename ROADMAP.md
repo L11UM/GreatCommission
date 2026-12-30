@@ -15,6 +15,8 @@ Remaining before launch: connect the real services, review the launch drafts, ad
 
   The figures come from the final edition of the World Factbook, which closed in February 2026, so they will age. Religious freedom status comes from the US Commission on International Religious Freedom's 2026 report. Update that list in `lib/countries.ts` when the 2027 report comes out.
 - **The Bible in any language**, **For churches** and **The good news**
+- **From maybe to sent:** eight stages from first questions to the first year, one step at a time, with a debt and a support calculator. Progress stays in the visitor's browser. The steps are in `lib/path.ts`. Keep each step's `id` when you edit it.
+- **Build a care team:** a printable kit for churches, with crisis guidance and care groups for missionaries. Recheck the care groups' websites every few months. Both guides need review by experienced missionaries.
 - **Questions to ask a sending organization**, on Become a Missionary
 
 Scripture is quoted from the World English Bible, which is in the public domain. Country links go to Operation World, whose terms don't allow its text to be copied here.

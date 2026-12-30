@@ -53,7 +53,7 @@ function Opening() {
             <ul className="space-y-2 font-serif text-[clamp(1.6rem,2.4vw,2.1rem)] leading-tight">
               <li><Link href="/pray" className="link">Pray for a nation today</Link></li>
               <li><Link href="/bible-in-any-language" className="link">Find the Bible in someone’s language</Link></li>
-              <li><Link href="/become-a-missionary" className="link">Think about going</Link></li>
+              <li><Link href="/become-a-missionary/path" className="link">Think about going, one step at a time</Link></li>
             </ul>
           )}
         </div>
@@ -196,8 +196,9 @@ function Nations() {
 
 const ways = [
   { href: "/bible-in-any-language", title: "The Bible in any language", text: "Find Scripture to read, hear or watch in a neighbor’s own language, and share it well." },
-  { href: "/become-a-missionary", title: "Opportunities to serve", text: "What to talk over first, who can help, and what to ask an organization before you join it." },
-  { href: "/for-churches", title: "For churches", text: "Pray together, care for the missionaries you support, and keep them safe online." },
+  { href: "/become-a-missionary/path", title: "From maybe to sent", text: "Thinking about going? Say where you are now, and take the next step." },
+  { href: "/care-team", title: "Build a care team", text: "Help one missionary stay well. A kit for a handful of friends from any church." },
+  { href: "/for-churches", title: "For churches", text: "Pray together, stand by the missionaries you support, and keep them safe online." },
   { href: "/explore", title: "Mission organizations", text: "Established research, prayer and Bible translation organizations to learn from." },
   { href: "/give", title: "Supporting missions", text: "How to check an organization before you give, and where your gift should go." },
   { href: "/good-news", title: "The good news", text: "The message behind all of it, in the words of the Bible." },

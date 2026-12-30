@@ -58,6 +58,9 @@ export default function ForChurches() {
             </li>
           ))}
         </ul>
+        <p className="mt-6 max-w-[46rem] text-[1.15rem] leading-relaxed">
+          Better still, give each missionary a small team. The <Link className="link" href="/care-team">care team kit</Link> covers roles, a first meeting, a yearly rhythm, and what to do in a crisis.
+        </p>
       </section>
 
       <section aria-labelledby="safety" className="mt-20 bg-forest py-14 text-paper md:py-20 print:bg-transparent print:text-ink">

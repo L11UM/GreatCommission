@@ -37,7 +37,7 @@ export async function leave(_: FormState, form: FormData): Promise<FormState> {
     : { ok: false, message: "This unsubscribe link isn’t valid. Use the link in your most recent email." };
 }
 
-const contactTopics = ["A news tip or correction", "Sharing a field report", "A resource suggestion", "Permission or takedown request", "Something else"];
+const contactTopics = ["A news tip or correction", "Sharing a field report", "A resource suggestion", "What missionaries need", "Permission or takedown request", "Something else"];
 
 export async function sendMessage(_: FormState, form: FormData): Promise<FormState> {
   const name = text(form, "name", 120);

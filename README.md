@@ -11,6 +11,8 @@ Great Commission Network is a website for Christian missions news, field reports
 - **Pray for the nations**, with a different country each day and a calendar for your phone
 - **A page for every country:** what's going on there, what to pray for, and how to become a missionary there
 - **The Bible in any language**, for sharing Scripture with a neighbor
+- **From maybe to sent:** a step-by-step path for new missionaries
+- **Build a care team:** a kit for churches that support a missionary
 - **For churches:** praying for, caring for and protecting missionaries
 - **Resources** for learning about missions
 - **The Mission Dispatch**, a weekly email newsletter

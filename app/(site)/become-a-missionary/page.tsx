@@ -7,7 +7,7 @@ import { OutsideLinks, PageTitle } from "@/components/story";
 export const revalidate = 60;
 export const metadata: Metadata = {
   title: "Become a Missionary",
-  description: "First steps for Christians thinking about missionary service: questions to talk through and organizations that can help.",
+  description: "A step-by-step path for Christians thinking about missionary service, with questions to talk through and organizations that can help.",
   alternates: { canonical: "/become-a-missionary" },
 };
 
@@ -32,10 +32,10 @@ export default function BecomeAMissionary() {
     <>
       <PageTitle title="Become a Missionary">
         <p>
-          Thinking about missionary service? Start with the questions below. Full guides to calling, training, funding and
-          life on the field are on the way, along with a directory of opportunities.
+          Thinking about missionary service? Follow the path from your first questions to your first year, one step at a time.
         </p>
-        <p className="mt-4">
+        <p className="mt-5"><Link className="button" href="/become-a-missionary/path">Find your next step</Link></p>
+        <p className="mt-5">
           Have a country in mind? <Link className="link" href="/pray#all">Choose it from the list</Link> for steps and organizations that fit.
         </p>
       </PageTitle>

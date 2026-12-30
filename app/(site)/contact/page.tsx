@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/contact" },
 };
 
-const topics = ["A news tip or correction", "Sharing a field report", "A resource suggestion", "Permission or takedown request", "Something else"];
+const topics = ["A news tip or correction", "Sharing a field report", "A resource suggestion", "What missionaries need", "Permission or takedown request", "Something else"];
 
 export default function Contact() {
   return (

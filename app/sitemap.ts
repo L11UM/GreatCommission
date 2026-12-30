@@ -5,7 +5,7 @@ import { nations } from "@/lib/nations";
 
 export const revalidate = 300;
 
-const pages = ["", "/news", "/field-reports", "/pray", "/explore", "/become-a-missionary", "/resources", "/give", "/store", "/newsletter", "/bible-in-any-language", "/for-churches", "/good-news", "/about", "/contact", "/editorial-standards", "/privacy"];
+const pages = ["", "/news", "/field-reports", "/pray", "/explore", "/become-a-missionary", "/become-a-missionary/path", "/care-team", "/resources", "/give", "/store", "/newsletter", "/bible-in-any-language", "/for-churches", "/good-news", "/about", "/contact", "/editorial-standards", "/privacy"];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [{ articles, reports, missionaries }, categories] = await Promise.all([sitemapEntries(), listCategories("news")]);
